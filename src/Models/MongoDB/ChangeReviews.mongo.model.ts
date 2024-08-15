@@ -1,0 +1,27 @@
+import mongoose, { Schema, Document } from 'mongoose';
+
+
+
+// 9. ChangeReviews
+interface IChangeReviews extends Document {
+  _id: string;
+  impact: number; // EChangeImpac
+  priority: number; // EChangePriority
+  reviewer: string;
+  tel: string;
+  email: string;
+  department: string;
+}
+
+const ChangeReviewsSchema: Schema = new Schema({
+  _id: { type: String, required: true },
+  impact: { type: Number, required: true },
+  priority: { type: Number, required: true },
+  reviewer: { type: String, required: true },
+  tel: { type: String, required: true },
+  email: { type: String, required: true },
+  department: { type: String, required: true }
+});
+
+// Export models
+export const ChangeReviewsModel = mongoose.model<IChangeReviews>('ChangeReviews', ChangeReviewsSchema);

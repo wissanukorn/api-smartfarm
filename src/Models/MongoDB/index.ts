@@ -1,0 +1,41 @@
+
+import { ChangeImpactModel } from "./ChangeImpact.mongo.model";
+import { ChangeImplementationModel } from "./ChangeImplementation.mongo.model";
+import { ChangeRequestModel } from "./ChangeRequest.mongo.model";
+import { ChangeReviewsModel } from "./ChangeReviews.mongo.model";
+import { ChangeTypeModel } from "./ChangeType.mongo.model";
+import { EnvironmentAffectedModel } from "./EnvironmentAffected.mongo.model";
+import { EventIssueModel } from "./EventIssue.mongo.model";
+import { EventIssueTransModel } from "./EventIssueTrans.mongo.model";
+import { TicketTypeModel } from "./TicketType.mongo.model";
+import { TicketModel } from "./Ticket.mongo.model";
+import { ImageModel } from "./Image.mongo.model";
+import { UserModel } from "./User.mongo.model";
+import { ApplicationChangeControlModel } from "./ApplicationChangeControl.mongo.model";
+import { ApplicationRequirementCategoryModel } from "./ApplicationRequirementCategory.mongo.model";
+import { ChangeControlModel } from "./ChangeControl.mongo.model";
+import { ChangeFallbackModel } from "./ChangeFallback.mongo.model";
+import { TicketCategoryModel } from "./TicketCategory.mongo.model";
+import { ApplicationRequirementModel } from "./ApplicationRequirement.mongo.model";
+
+export  {
+    ApplicationChangeControlModel,
+    ApplicationRequirementModel,
+    ApplicationRequirementCategoryModel,
+    ChangeControlModel,
+    ChangeFallbackModel,
+    ChangeImpactModel,
+    ChangeImplementationModel,
+    ChangeRequestModel,
+    ChangeReviewsModel,
+    ChangeTypeModel,
+    EnvironmentAffectedModel,
+    EventIssueModel,
+    EventIssueTransModel,
+    ImageModel,
+    TicketModel,
+    TicketCategoryModel,
+    TicketTypeModel,
+    UserModel,
+  
+}
