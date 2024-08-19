@@ -1,66 +1,58 @@
 import jwt from "jsonwebtoken"
 import { NextApiRequest, NextApiResponse } from "next";
-import { decrypt } from "../../lib/Auth";
+import Encrypt, { decrypt } from "../../lib/Encrypt";
 import { IUser } from "../../Models/Interface/IUser";
+import fs from 'fs';
+import path from 'path';
+import config from "@/config";
+import { IRule } from "@/Models/Interface/IRule";
+import { InitialRouterStateParameters } from "next/dist/client/components/router-reducer/create-initial-router-state";
+const privateKeyPath = path.join(process.cwd(), 'keys', 'private.key');
 
-export const getAuth = (token: string) => {
+// Load the keys
+const privateKey = fs.readFileSync(privateKeyPath, 'utf8');
+
+//const publicKey = fs.readFileSync(path.join(__dirname, 'public.key'), 'utf8');
+
+
+
+// กำหนดตัวเลือกสำหรับโทเค็น
+const signOptions: jwt.SignOptions = {
+    algorithm: 'RS256',
+    expiresIn: '1h', // โทเค็นจะหมดอายุใน 1 ชั่วโมง
+};
+
+
+
+export const genToken = (tokenLogin: string) => {
+    // กำหนดข้อมูล payload สำหรับโทเค็น
+
+    let token = ""
     try {
-        let ret = JSON.parse(decrypt(token))
-        return ret as IUser
-
-    } catch (e) {
-        console.log(e);
-    }
-    return null;
-}
-
-export const verifyToken =(token: string) => {
-    //console.log("authArray ", authArray );
-    if (!token) {
-        return ({ status: 'error', error: 'Token is empty' })
-    }
-
-    // try {
-    //     let ret = await jwt.verify(token, NEXT_PUBLIC_Secret)
-    //     return ({ status: 'success', error: '' })
-    // } catch (error) {
-    //     return ({ status: 'error', error: 'unknown' })
-    // }
 
 
-    jwt.verify(token, NEXT_PUBLIC_Secret, (error: any, data: any) => {
-        if (error) {
-            return ({ status: 'error', error })
+        let userLogin: IRule = JSON.parse(Encrypt.decrypt(tokenLogin));
+        const user = config.users.find(item => item.user == userLogin.user);
+        const useRule = JSON.parse(Encrypt.decrypt(user?.token)) as IRule
+        if (userLogin?.appId == config.appId
+            && user?.user == userLogin?.user
+            && useRule?.pass == userLogin?.pass) {
+
+
+            const payload = {
+                user: userLogin?.user,
+                rule: useRule?.rule,
+            };
+            token = jwt.sign(payload, privateKey, signOptions);
         }
-
-
-    })
-
-
-    return ({ status: 'success', error: '' })
-
-}
-
-const NEXT_PUBLIC_Secret = process.env.NEXT_PUBLIC_Secret || "undefined"
-export const authToken = (req:NextApiRequest,res:NextApiResponse,next:any) =>{
-    const authHeder = req.headers["authorization"]||""
-    //console.log("authHeder ", authHeder);
-    const authArray = authHeder.split(" ");
-    let token = authArray[1];
-    
-    //console.log("authArray ", authArray );
-    if(!token){
-        res.send({status:'error',error:'Token is empty'})
+    } catch (error) {
+        return token
     }
-    
-    jwt.verify(token,NEXT_PUBLIC_Secret,(error:any,data:any)=>{
-        if(error){
-            res.send({status:'error',error})
-        }
-        return next()
-    })
+    return token
+
 }
+
+
 export default {
-    getAuth,
-    authToken
+    genToken
 }

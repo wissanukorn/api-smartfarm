@@ -1,12 +1,12 @@
 export default {
     mongoConfig: {
-        database: "ticket",
+        database: "ticketdb",
         server: '172.18.0.117',
         Uri: "",
         options: {
             user: '',
             pass: '',
-            token: 'U2FsdGVkX1+9cgadRW/h/wFWYCvA+K6uMc+FbOUGWWek80k9ZN7MKwelE8iz0vTn3DQ8uRt3Pv0/tan9VMkTOw==',
+            token: 'U2FsdGVkX19MtODAsC1KkierxW+Pb6x358bx/UmXffTlruPYLglAO+a0gI+xexm6iSsZXyR+mbDhT5u5FLymag==',
         }
     },
 
@@ -20,9 +20,16 @@ export default {
         path: "attachFiles",
         expireDays: 180
     },
+    appId:"api-ticket",
+    appName:"DEV API Ticket",
+    users:[{
+        user:"ticketadmin",
+        token:"U2FsdGVkX18pzzvTfBSkooxdv9TP/MRmsnlouMk4o0fXSPNXEoyBV4s2FYbV5HKE7R6Wnb3W3CUWDLeEZZaD4g==",
+       
+    }]
 
-
- 
+    
+  
 
 
 

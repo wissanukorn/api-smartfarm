@@ -2,9 +2,10 @@
 import mongoose, { ConnectOptions, Connection } from "mongoose";
 //import { model, connect } from 'mongoose';
 import config from "../../config";
+import Encrypt from "@/lib/Encrypt";
 
 //import dayjs from 'dayjs'
-import { getAuth } from "../../Controllers/Auth";
+
 
 const { mongoConfig } = config;
 export class MongoAdepter {
@@ -19,9 +20,9 @@ export class MongoAdepter {
   private _conn :Connection|null=null
   private _status :"none"|"connected"|"error"|"disconnected"="none"
   constructor(){
-    mongoose.set("debug", false)//process.env.NODE_ENV != "production");
+    mongoose.set("debug", true)//process.env.NODE_ENV != "production");
     mongoose.Promise = Promise;
-    const userAuth = getAuth(mongoConfig.options.token);
+    const userAuth = JSON.parse( Encrypt.decrypt(mongoConfig.options.token));
     const user = {
       user: mongoConfig.options.user || userAuth?.user || "",
       pass: mongoConfig.options.pass || userAuth?.pass || "",

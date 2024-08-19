@@ -25,6 +25,7 @@ export default {
     downloadFiles: {
         API: "http://172.18.0.126:3082"
     },
-
+    appId:"api-ticket",
+    appName:"Production API Ticket"
 
 }

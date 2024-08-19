@@ -28,5 +28,7 @@ export default  {
     mailConfig:{
         API: "http://172.18.0.155:3084"
         
-    } 
+    } ,
+    appId:"api-ticket",
+    appName:"LOCAL API Ticket"
 }

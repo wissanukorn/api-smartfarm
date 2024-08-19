@@ -3,8 +3,8 @@ import { NextApiRequest, NextApiResponse } from 'next';
 import { UserModel as Model } from '@/Models/MongoDB';
 import { MongoAdepter } from '@/adapter/MongoDB';
 import NextCors from 'nextjs-cors';
-import runMiddleware from '@/lib/middleware';
-import { authToken } from '@/Controllers/Auth';
+import { authToken, runMiddleware } from '@/lib/middleware';
+
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
 
@@ -18,7 +18,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         origin: '*',
         optionsSuccessStatus: 200, // some legacy browsers (IE11, various SmartTVs) choke on 204
     });
-    runMiddleware(req, res, authToken)
+    await runMiddleware(req, res, authToken(["admin"]));
 
     switch (req.method) {
         case 'POST': // Get by ID (optional if needed)

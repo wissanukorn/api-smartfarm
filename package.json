@@ -5,6 +5,9 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:win": "next build && xcopy /E /H /C /I public .next\\standalone\\public  && xcopy /E /H /C /I .next\\static .next\\standalone\\.next\\static",
+    "build:mac": "next build && cp -R public .next/standalone/ && cp -R .next/static .next/standalone/.next",
+    
     "start": "next start",
     "lint": "next lint"
   },
