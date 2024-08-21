@@ -11,7 +11,7 @@ export default {
     },
 
     mailConfig: {
-        API: "http://172.18.0.126:3084",
+        API: "http://mailapi.epg.co.th",
         form: "noReply@epg.co.th",
         applyJobSubject: "Information Apply Jobs",
     },

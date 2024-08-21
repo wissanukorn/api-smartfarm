@@ -1,5 +1,5 @@
 import mongoose, { Schema, Document } from 'mongoose';
-
+import { v4 as uuidv4 } from 'uuid';
 
 
 // 11. EventIssue
@@ -19,7 +19,7 @@ interface IEventIssue extends Document {
 }
 
 const EventIssueSchema: Schema = new Schema({
-  _id: { type: String, required: true },
+  _id: { type: String, required: true, default: () => uuidv4() }, // ใช้ UUID สำหรับการสร้าง _id อัตโนมัติ
   assetId: { type: String, required: true },
   type: { type: Number, required: true },
   status: { type: Number, required: true },
@@ -34,4 +34,4 @@ const EventIssueSchema: Schema = new Schema({
 });
 
 // Export models
-export const EventIssueModel = mongoose.model<IEventIssue>('EventIssue', EventIssueSchema);
+export const EventIssueModel = {name:'EventIssue', schema:EventIssueSchema};

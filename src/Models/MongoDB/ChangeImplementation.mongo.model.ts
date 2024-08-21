@@ -1,5 +1,5 @@
 import mongoose, { Schema, Document } from 'mongoose';
-
+import { v4 as uuidv4 } from 'uuid';
 
 
 // 7. ChangeImplementation
@@ -15,7 +15,7 @@ interface IChangeImplementation extends Document {
 }
 
 const ChangeImplementationSchema: Schema = new Schema({
-  _id: { type: String, required: true },
+  _id: { type: String, required: true, default: () => uuidv4() }, // ใช้ UUID สำหรับการสร้าง _id อัตโนมัติ
   reasonForChange: { type: String, required: true },
   detailChange: { type: String, required: true },
   changePriority: { type: Number, required: true },
@@ -26,4 +26,4 @@ const ChangeImplementationSchema: Schema = new Schema({
 });
 
 // Export models
-export const ChangeImplementationModel = mongoose.model<IChangeImplementation>('ChangeImplementation', ChangeImplementationSchema);
+export const ChangeImplementationModel = {name:'ChangeImplementation',schema: ChangeImplementationSchema};

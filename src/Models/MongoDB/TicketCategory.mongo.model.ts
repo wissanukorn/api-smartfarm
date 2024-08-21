@@ -1,5 +1,5 @@
 import mongoose, { Schema, Document } from 'mongoose';
-
+import { v4 as uuidv4 } from 'uuid';
 // 16. TicketCategory
 interface ITicketCategory extends Document {
   _id: string;
@@ -8,10 +8,10 @@ interface ITicketCategory extends Document {
 }
 
 const TicketCategorySchema: Schema = new Schema({
-  _id: { type: String, required: true },
+  _id: { type: String, required: true, default: () => uuidv4() }, // ใช้ UUID สำหรับการสร้าง _id อัตโนมัติ
   type: { type: String, required: true, ref: 'TicketType' },
   name: { type: String, required: true }
 });
 
 // Export models
-export const TicketCategoryModel = mongoose.model<ITicketCategory>('TicketCategory', TicketCategorySchema);
+export const TicketCategoryModel = {name:'TicketCategory', schema:TicketCategorySchema};

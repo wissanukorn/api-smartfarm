@@ -1,5 +1,5 @@
 import mongoose, { Schema, Document } from 'mongoose';
-
+import { v4 as uuidv4 } from 'uuid';
 
 
 // 9. ChangeReviews
@@ -14,7 +14,7 @@ interface IChangeReviews extends Document {
 }
 
 const ChangeReviewsSchema: Schema = new Schema({
-  _id: { type: String, required: true },
+  _id: { type: String, required: true, default: () => uuidv4() }, // ใช้ UUID สำหรับการสร้าง _id อัตโนมัติ
   impact: { type: Number, required: true },
   priority: { type: Number, required: true },
   reviewer: { type: String, required: true },
@@ -24,4 +24,4 @@ const ChangeReviewsSchema: Schema = new Schema({
 });
 
 // Export models
-export const ChangeReviewsModel = mongoose.model<IChangeReviews>('ChangeReviews', ChangeReviewsSchema);
+export const ChangeReviewsModel = {name:'ChangeReviews', schema:ChangeReviewsSchema};

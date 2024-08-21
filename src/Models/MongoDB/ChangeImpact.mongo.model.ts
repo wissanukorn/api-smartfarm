@@ -1,5 +1,5 @@
 import mongoose, { Schema, Document } from 'mongoose';
-
+import { v4 as uuidv4 } from 'uuid';
 
 // 8. ChangeImpact
 interface IChangeImpact extends Document {
@@ -10,11 +10,11 @@ interface IChangeImpact extends Document {
 }
 
 const ChangeImpactSchema: Schema = new Schema({
-  _id: { type: String, required: true },
+  _id: { type: String, required: true, default: () => uuidv4() }, // ใช้ UUID สำหรับการสร้าง _id อัตโนมัติ
   environmentAffected: [{ type: String, required: true, ref: 'EnvironmentAffected' }],
   componentAffected: { type: String, required: true },
   changeReviews: [{ type: String, required: true, ref: 'ChangeReviews' }]
 });
 
 // Export models
-export const ChangeImpactModel = mongoose.model<IChangeImpact>('ChangeImpact', ChangeImpactSchema);
+export const ChangeImpactModel = {name:'ChangeImpact', schema:ChangeImpactSchema};

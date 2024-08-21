@@ -1,5 +1,5 @@
 import mongoose, { Schema, Document } from 'mongoose';
-
+import { v4 as uuidv4 } from 'uuid';
 
 
 
@@ -14,7 +14,7 @@ interface IChangeFallback extends Document {
 }
 
 const ChangeFallbackSchema: Schema = new Schema({
-  _id: { type: String, required: true },
+  _id: { type: String, required: true, default: () => uuidv4() }, // ใช้ UUID สำหรับการสร้าง _id อัตโนมัติ
   checkPoint: { type: String, required: true },
   fallbackCriteria: { type: String, required: true },
   fallbackPlan: { type: String, required: true },
@@ -22,4 +22,4 @@ const ChangeFallbackSchema: Schema = new Schema({
 });
 
 // Export models
-export const ChangeFallbackModel = mongoose.model<IChangeFallback>('ChangeFallback', ChangeFallbackSchema);
+export const ChangeFallbackModel = {name:'ChangeFallback', schema:ChangeFallbackSchema};

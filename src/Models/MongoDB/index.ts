@@ -9,7 +9,7 @@ import { EventIssueModel } from "./EventIssue.mongo.model";
 import { EventIssueTransModel } from "./EventIssueTrans.mongo.model";
 import { TicketTypeModel } from "./TicketType.mongo.model";
 import { TicketModel } from "./Ticket.mongo.model";
-import { ImageModel } from "./Image.mongo.model";
+import {  ImageModel } from "./Image.mongo.model";
 import { UserModel } from "./User.mongo.model";
 import { ApplicationChangeControlModel } from "./ApplicationChangeControl.mongo.model";
 import { ApplicationRequirementCategoryModel } from "./ApplicationRequirementCategory.mongo.model";
@@ -17,6 +17,7 @@ import { ChangeControlModel } from "./ChangeControl.mongo.model";
 import { ChangeFallbackModel } from "./ChangeFallback.mongo.model";
 import { TicketCategoryModel } from "./TicketCategory.mongo.model";
 import { ApplicationRequirementModel } from "./ApplicationRequirement.mongo.model";
+import { CompanyModel } from "./Company.mongo.model";
 
 export  {
     ApplicationChangeControlModel,
@@ -37,5 +38,6 @@ export  {
     TicketCategoryModel,
     TicketTypeModel,
     UserModel,
+    CompanyModel
   
 }

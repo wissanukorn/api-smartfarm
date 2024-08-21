@@ -7,7 +7,6 @@
     "build": "next build",
     "build:win": "next build && xcopy /E /H /C /I public .next\\standalone\\public  && xcopy /E /H /C /I .next\\static .next\\standalone\\.next\\static",
     "build:mac": "next build && cp -R public .next/standalone/ && cp -R .next/static .next/standalone/.next",
-    
     "start": "next start",
     "lint": "next lint"
   },
@@ -22,7 +21,8 @@
     "next": "14.2.5",
     "nextjs-cors": "^2.2.0",
     "react": "^18",
-    "react-dom": "^18"
+    "react-dom": "^18",
+    "uuid": "^10.0.0"
   },
   "devDependencies": {
     "@types/jsonwebtoken": "^9.0.6",
@@ -30,6 +30,7 @@
     "@types/node": "^20",
     "@types/react": "^18",
     "@types/react-dom": "^18",
+    "@types/uuid": "^10.0.0",
     "typescript": "^5"
   }
 }

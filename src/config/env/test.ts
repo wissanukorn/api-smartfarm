@@ -6,12 +6,12 @@ export default {
         options: {
             user: '',
             pass: '',
-            token: 'U2FsdGVkX19pQE5xB5XXrxTzdBZPe6IrIxAxAA1j44d/YEmp+FCsmLlwnqo4dh4NmQUTlJcPjGMJfVhqEJfyvA==',
+            token: 'U2FsdGVkX1+Me81fde5UcEpX6PHbyzEX6AQJW7NGk8Ki0YfZ2d6aUxs+GN60RWQMtZhoSfbKnmHpdEHOHdQ2uw==',
         }
     },
 
     mailConfig: {
-        API: "http://172.18.0.155:3084",
+        API: "http://mailapi.epg.co.th",
         form: "noReply@epg.co.th",
         
     },
@@ -24,7 +24,7 @@ export default {
     appName:"UAT API Ticket",
     users:[{
         user:"ticketadmin",
-        token:"U2FsdGVkX18pzzvTfBSkooxdv9TP/MRmsnlouMk4o0fXSPNXEoyBV4s2FYbV5HKE7R6Wnb3W3CUWDLeEZZaD4g==",
+        token:"U2FsdGVkX18Rm0/qKTDBZKzQFv2S2f36eMme91hmkw0/IOhkr+S600YiDX5f6UtdfMlTnnToJto+fJjehUVsiQ==",
        
     }]
     

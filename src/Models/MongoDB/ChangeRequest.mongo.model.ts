@@ -1,5 +1,5 @@
 import mongoose, { Schema, Document } from 'mongoose';
-
+import { v4 as uuidv4 } from 'uuid';
 
 
 // 5. ChangeRequest
@@ -15,7 +15,7 @@ interface IChangeRequest extends Document {
 }
 
 const ChangeRequestSchema: Schema = new Schema({
-  _id: { type: String, required: true },
+  _id: { type: String, required: true, default: () => uuidv4() }, // ใช้ UUID สำหรับการสร้าง _id อัตโนมัติ
   changeRequestType: { type: Number, required: true },
   purposeAndBenefits: { type: String, required: true },
   impactsIfNotImplemented: { type: String, required: true },
@@ -26,4 +26,4 @@ const ChangeRequestSchema: Schema = new Schema({
 });
 
 // Export models
-export const ChangeRequestModel = mongoose.model<IChangeRequest>('ChangeRequest', ChangeRequestSchema);
+export const ChangeRequestModel = {name:'ChangeRequest', schema:ChangeRequestSchema};

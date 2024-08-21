@@ -1,6 +1,6 @@
 
 import mongoose, { Schema, Document } from 'mongoose';
-
+import { v4 as uuidv4 } from 'uuid';
 
 // 3. ApplicationRequirement
 interface IApplicationRequirement extends Document {
@@ -14,7 +14,7 @@ interface IApplicationRequirement extends Document {
   }
   
   const ApplicationRequirementSchema: Schema = new Schema({
-    _id: { type: String, required: true },
+    _id: { type: String, required: true, default: () => uuidv4() }, // ใช้ UUID สำหรับการสร้าง _id อัตโนมัติ
     detail: { type: String, required: true },
     image: { type: String },
     type: { type: Number, required: true },
@@ -25,4 +25,4 @@ interface IApplicationRequirement extends Document {
 
 
 // Export models
-export const ApplicationRequirementModel = mongoose.model<IApplicationRequirement>('ApplicationRequirement', ApplicationRequirementSchema);
+export const ApplicationRequirementModel = {name:'ApplicationRequirement', schema:ApplicationRequirementSchema};

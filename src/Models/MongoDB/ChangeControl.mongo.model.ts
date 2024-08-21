@@ -1,5 +1,5 @@
 import mongoose, { Schema, Document } from 'mongoose';
-
+import { v4 as uuidv4 } from 'uuid';
 
 // 6. ChangeControl
 interface IChangeControl extends Document {
@@ -11,7 +11,7 @@ interface IChangeControl extends Document {
 }
 
 const ChangeControlSchema: Schema = new Schema({
-  _id: { type: String, required: true },
+  _id: { type: String, required: true, default: () => uuidv4() }, // ใช้ UUID สำหรับการสร้าง _id อัตโนมัติ
   changeImplementation: { type: String, required: true, ref: 'ChangeImplementation' },
   changeImpact: { type: String, required: true, ref: 'ChangeImpact' },
   changeFallback: { type: String, required: true, ref: 'ChangeFallback' },
@@ -19,4 +19,4 @@ const ChangeControlSchema: Schema = new Schema({
 });
 
 // Export models
-export const ChangeControlModel = mongoose.model<IChangeControl>('ChangeControl', ChangeControlSchema);
+export const ChangeControlModel = {name:'ChangeControl', schema:ChangeControlSchema};

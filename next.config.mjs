@@ -3,7 +3,7 @@ const nextConfig = {
   reactStrictMode: true,
   swcMinify: true,
   output: 'standalone',
-  webpack5: true,
+  //webpack5: true,
   webpack: (config) => {
     config.resolve.fallback = { fs: false };
 

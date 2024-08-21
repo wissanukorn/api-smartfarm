@@ -1,5 +1,5 @@
 import mongoose, { Schema, Document } from 'mongoose';
-
+import { v4 as uuidv4 } from 'uuid';
 // 14. User
 interface IUser extends Document {
   _id: string;
@@ -10,7 +10,7 @@ interface IUser extends Document {
 }
 
 const UserSchema: Schema = new Schema({
-  _id: { type: String, required: true },
+  _id: { type: String, required: true, default: () => uuidv4() }, // ใช้ UUID สำหรับการสร้าง _id อัตโนมัติ
   username: { type: String, required: true },
   company: { type: String, required: true },
   empId: { type: String, required: true },
@@ -18,4 +18,4 @@ const UserSchema: Schema = new Schema({
 });
 
 // Export models
-export const UserModel = mongoose.model<IUser>('User', UserSchema);
+export const UserModel = {name: 'User', schema:UserSchema};

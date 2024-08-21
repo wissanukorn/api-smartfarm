@@ -1,34 +1,36 @@
-export default  {
-    
-    mongoConfig:{
-        database:"ticket",
-        server: '172.18.0.103',
-        Uri:"",
-        options : {
-         user: '',
-         pass: '',
-         token:'U2FsdGVkX1+9cgadRW/h/wFWYCvA+K6uMc+FbOUGWWek80k9ZN7MKwelE8iz0vTn3DQ8uRt3Pv0/tan9VMkTOw==',
-          }
-       },
-       sequelizeConfig:{
-        opts: { 
-            define: {
-           //prevent sequelize from pluralizing table names
-           freezeTableName: true
-            },
-            pool: {
-           max: 50,
-           min: 0,
-           acquire: 30000,
-           idle: 10000
-            },
-            logging: false
+export default {
+    mongoConfig: {
+        database: "uatticketdb",
+        server: '167.172.92.164',//"mongodb",// '167.172.92.164',
+        Uri: "",
+        options: {
+            user: '',
+            pass: '',
+            token:"U2FsdGVkX1+Me81fde5UcEpX6PHbyzEX6AQJW7NGk8Ki0YfZ2d6aUxs+GN60RWQMtZhoSfbKnmHpdEHOHdQ2uw==",   
         }
-    }   ,
-    mailConfig:{
-        API: "http://172.18.0.155:3084"
+    },
+
+    mailConfig: {
+        API: "http://mailapi.epg.co.th",
+        form: "noReply@epg.co.th",
         
-    } ,
+    },
+
+    attachFiles: {
+        path: "attachFiles",
+        expireDays: 180
+    },
     appId:"api-ticket",
-    appName:"LOCAL API Ticket"
+    appName:"UAT API Ticket",
+    users:[{
+        user:"ticketadmin",
+        token:"U2FsdGVkX18Rm0/qKTDBZKzQFv2S2f36eMme91hmkw0/IOhkr+S600YiDX5f6UtdfMlTnnToJto+fJjehUVsiQ==",
+       
+    }]
+    
+  
+
+
+
+
 }
