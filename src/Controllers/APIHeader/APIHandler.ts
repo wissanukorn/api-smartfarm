@@ -31,8 +31,8 @@ export class APIHandler extends APIHandlerAbstract {
   }
 
   protected async connect() {
-    if(this.mongoAdapter.status!="connected")
-      await this.mongoAdapter.connect()
+    //if(this.mongoAdapter.status!="connected")
+    await this.mongoAdapter.connect()
     this.model = this.mongoAdapter.getModel(this.modelName);
     return this.mongoAdapter.conn();
   }
@@ -40,9 +40,9 @@ export class APIHandler extends APIHandlerAbstract {
     return this.mongoAdapter.getModel(_modelName);
   }
 
-  protected disconnect() {
-    this.mongoAdapter.disconnect();
-  }
+  //protected disconnect() {
+  //  this.mongoAdapter.disconnect();
+  //}
 
   public async handle(req: NextApiRequest, res: NextApiResponse) {
     await this.setupCors(req, res);

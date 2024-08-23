@@ -19,7 +19,7 @@ const privateKey = fs.readFileSync(privateKeyPath, 'utf8');
 // กำหนดตัวเลือกสำหรับโทเค็น
 const signOptions: jwt.SignOptions = {
     algorithm: 'RS256',
-    expiresIn: '1h', // โทเค็นจะหมดอายุใน 1 ชั่วโมง
+    expiresIn: '4h', // โทเค็นจะหมดอายุใน 1 ชั่วโมง
 };
 
 

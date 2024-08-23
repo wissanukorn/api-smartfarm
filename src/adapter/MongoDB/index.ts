@@ -1,7 +1,25 @@
 import mongoose, { ConnectOptions, Connection, Schema, Model } from 'mongoose';
 import config from '../../config';
 import Encrypt from '@/lib/Encrypt';
-import { TicketModel, TicketTypeModel } from '@/Models/MongoDB';
+/*import { 
+  ApplicationChangeControlModel, 
+  ApplicationRequirementCategoryModel, 
+  ApplicationRequirementModel, 
+  ChangeControlModel, 
+  ChangeFallbackModel, 
+  ChangeImpactModel, 
+  ChangeImplementationModel, 
+  ChangeRequestModel, 
+  ChangeReviewsModel, 
+  ChangeTypeModel, 
+  CompanyModel, 
+  EnvironmentAffectedModel, 
+  EventIssueModel, 
+  EventIssueTransModel, 
+  ImageModel, 
+  TicketModel, 
+  TicketTypeModel } from ' @/Models/MongoDB';*/
+  import * as ModelsMongoDb from '@/Models/MongoDB';
 
 const { mongoConfig } = config;
 
@@ -19,7 +37,7 @@ export class MongoAdepter {
   private models: Record<string, Model<any>> = {};
 
   private constructor() {
-    mongoose.set('debug', true);
+    mongoose.set('debug', process.env.NODE_ENV!=="production");
     mongoose.Promise = Promise;
     const userAuth = JSON.parse(Encrypt.decrypt(mongoConfig.options.token));
     const user = {
@@ -30,7 +48,7 @@ export class MongoAdepter {
       user.pass
     )}@${mongoConfig.server}/${mongoConfig.database}`;
    
-    this.connect();
+    this.init();
   }
 
   public static getInstance(): MongoAdepter {
@@ -39,8 +57,14 @@ export class MongoAdepter {
     }
     return MongoAdepter.instance;
   }
+  public  connect =async() => {
+    if( this._status!="connected") {
+      await this.init()
+    }
+    return this._conn;
+  }
 
-  public async connect(): Promise<void> {
+  public async init(): Promise<void> {
     try {
       this._conn = await mongoose.createConnection(this._uri, this.options).asPromise();
       this.registerModels();
@@ -92,21 +116,37 @@ export class MongoAdepter {
 
   private registerModels() {
     // แนะนำให้ inject models มาผ่าน Dependency Injection หรือกำหนด model ล่วงหน้า
-    const modelsToRegister = [
+    /*const modelsToRegister = [
+      ApplicationChangeControlModel,
+      ApplicationRequirementModel,
+      ApplicationRequirementCategoryModel,
+      ChangeControlModel,
+      ChangeFallbackModel,
+      ChangeImpactModel,
+      ChangeImplementationModel,
+      ChangeRequestModel,
+      ChangeReviewsModel,
+      ChangeTypeModel,
+      CompanyModel,
+      EnvironmentAffectedModel,
+      EventIssueModel,
+      EventIssueTransModel,
+      ImageModel,
+
       TicketModel,
       TicketTypeModel,
       // Add other models here
-    ];
-
-    modelsToRegister.forEach(({ name, schema }) => {
-      if (!this.models[name]) {
-        this.models[name] = this._conn!.model(name, schema);
-       }
+    ];*/
+    Object.values(ModelsMongoDb).forEach((model) => {
+      this._conn!.model(model.name, model.schema);
     });
+
+    
   }
 
-  public getModel(modelName: string): mongoose.Model<any> | null {
-    return this.models[modelName] || null;
+  public getModel(modelName: string) { //: mongoose.Model<any> | null
+    //return this.models[modelName] || null;
+    return this._conn!.model(modelName)
   }
 }
 

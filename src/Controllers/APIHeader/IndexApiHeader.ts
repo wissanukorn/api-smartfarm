@@ -8,12 +8,12 @@ export class IndexAPIHandler extends APIHandler {
 
   protected async get(req: NextApiRequest, res: NextApiResponse) {
     try {
-      //const conn = await this.connect();
-      await this.connect(); 
-      let stream = await this?.model?.find();
+      const conn = await this.connect();
+      //await this.connect(); 
+      let stream = await conn?.model(this.modelName)?.find();
       
       //const stream = await conn?.model(this.model.modelName, this.model.schema).find();
-      this.disconnect();
+      //this.disconnect();
 
       res.status(200).json(stream);
     } catch (error: any) {
@@ -23,10 +23,10 @@ export class IndexAPIHandler extends APIHandler {
 
   protected async post(req: NextApiRequest, res: NextApiResponse) {
     try {
-      await this.connect(); 
-      let stream = await this?.model?.create(req.body);
+      let conn =await this.connect(); 
+      let stream = await  conn?.model(this.modelName)?.create(req.body);
       
-      this.disconnect();
+      //this.disconnect();
 
       res.status(201).json(stream);
     } catch (error: any) {

@@ -11,10 +11,10 @@ export class FindAPIHandler extends APIHandler {
     const { filter, project, populateOptions, skip, pageSize, sort } = req.body;
 
     try {
-      await this.connect(); 
+      let conn=await this.connect(); 
       //let query =  this.getModel(this.modelName)?.find(filter, project)
       //await this.connect();
-      let query = this?.model?.find(filter, project)
+      let query = conn?.model(this.modelName) .find(filter, project)
   
         .skip(skip)
         .limit(pageSize)
@@ -28,7 +28,7 @@ export class FindAPIHandler extends APIHandler {
 
       if (query) {
         const stream = await query.exec();
-        this.disconnect();
+       //this.disconnect();
 
         if (!stream) {
           return res.status(404).json({ message: 'Records not found' });

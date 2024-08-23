@@ -9,9 +9,9 @@ export class IdAPIHandler extends APIHandler {
   protected async patch(req: NextApiRequest, res: NextApiResponse) {
     const { id } = req.query;
     try {
-      await this.connect(); 
-      let stream = await this?.model?.findByIdAndUpdate(id, req.body, { patch: true, upsert: false, new: true });
-      this.disconnect();
+      let conn=await this.connect(); 
+      let stream = await conn?.model(this.modelName).findByIdAndUpdate(id, req.body, { patch: true, upsert: false, new: true });
+      //this.disconnect();
 
       if (!stream) {
         return res.status(404).json({ message: 'Record not found' });
@@ -24,11 +24,11 @@ export class IdAPIHandler extends APIHandler {
   protected async get(req: NextApiRequest, res: NextApiResponse) {
     const { id } = req.query;
     try {
-      await this.connect(); 
-      let stream = await this?.model?.findById(id);
+      let conn=await this.connect(); 
+      let stream = await conn?.model(this.modelName).findById(id);
       //await conn?.model(this.model.modelName, this.model.schema)
       
-      this.disconnect();
+      //this.disconnect();
       if (!stream) {
         return res.status(404).json({ message: 'Ticket not found' });
       }
@@ -40,11 +40,11 @@ export class IdAPIHandler extends APIHandler {
   protected async put(req: NextApiRequest, res: NextApiResponse) {
     const { id } = req.query;
     try {
-      await this.connect(); 
-      let stream = await this?.model?.findByIdAndUpdate(id, req.body, { new: true });
+      let conn=await this.connect(); 
+      let stream = await conn?.model(this.modelName).findByIdAndUpdate(id, req.body, { new: true });
       //conn?.model(this.model.modelName, this.model.schema)
        
-      this.disconnect();
+      //this.disconnect();
 
       if (!stream) {
         return res.status(404).json({ message: 'Record not found' });
@@ -58,9 +58,9 @@ export class IdAPIHandler extends APIHandler {
   protected async delete(req: NextApiRequest, res: NextApiResponse) {
     const { id } = req.query;
     try {
-      await this.connect(); 
-      let stream = await this?.model?.findByIdAndDelete(id);
-      this.disconnect();
+      let conn =await this.connect(); 
+      let stream = await conn?.model(this.modelName).findByIdAndDelete(id);
+      //this.disconnect();
 
       if (!stream) {
         return res.status(404).json({ message: 'Record not found' });
