@@ -28,28 +28,28 @@ export const runMiddleware=(
   }
 
 
-  // ฟังก์ชันตรวจสอบโทเค็นและ rule
-export const authToken = (requiredRules: string[]) => {
-  return (req: NextApiRequest, res: NextApiResponse, next: () => void) => {
-    const token = req.headers.authorization?.split(' ')[1]; // สมมติว่าโทเค็นส่งมาในรูปแบบ 'Bearer <token>'
+  //ฟังก์ชันตรวจสอบโทเค็นและ rule
+  export const authToken = (appId:string="",requiredRules: string[]) => {
+      return (req: NextApiRequest, res: NextApiResponse, next: () => void) => {
+        const token = req.headers.authorization?.split(' ')[1]; // สมมติว่าโทเค็นส่งมาในรูปแบบ 'Bearer <token>'
+        
+        if (!token) {
+          return res.status(401).json({ message: 'Unauthorized: No token provided.' });
+        }
     
-    if (!token) {
-      return res.status(401).json({ message: 'Unauthorized: No token provided.' });
-    }
-
-    try {
-      // ตรวจสอบโทเค็นโดยใช้ public key
-      const decoded = jwt.verify(token, publicKey, { algorithms: ['RS256'] }) as JwtPayload;
-
-      // ตรวจสอบว่าบทบาทของผู้ใช้ (rule) อยู่ในรายการที่กำหนดหรือไม่
-      if (!requiredRules.includes(decoded.rule)) {
-        return res.status(403).json({ message: 'Forbidden: You do not have the required rule.' });
-      }
-
-      // ถ้าโทเค็นถูกต้องและไม่หมดอายุ
-      next();
-    } catch (error) {
-      return res.status(401).json({ message: 'Unauthorized: Invalid or expired token.' });
-    }
-  };
-};
+        try {
+          // ตรวจสอบโทเค็นโดยใช้ public key
+          const decoded = jwt.verify(token, publicKey, { algorithms: ['RS256'] }) as JwtPayload;
+    
+          // ตรวจสอบว่าบทบาทของผู้ใช้ (rule) อยู่ในรายการที่กำหนดหรือไม่
+          if (!requiredRules.includes(decoded.rule) || appId!=decoded.appId) {
+            return res.status(403).json({ message: 'Forbidden: You do not have the required rule or application.' });
+          }
+    
+          // ถ้าโทเค็นถูกต้องและไม่หมดอายุ
+          next();
+        } catch (error) {
+          return res.status(401).json({ message: 'Unauthorized: Invalid or expired token.' });
+        }
+      };
+    };

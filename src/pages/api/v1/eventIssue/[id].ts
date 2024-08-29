@@ -8,7 +8,7 @@ import { NextApiRequest, NextApiResponse } from 'next';
 //import { authToken, runMiddleware } from '@/lib/middleware';
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
-  const idAPIHandler = new IdAPIHandler("EnvironmentAffected");
+  const idAPIHandler = new IdAPIHandler("EventIssue");
   await idAPIHandler.handle(req, res);
 }
 /*

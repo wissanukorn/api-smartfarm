@@ -3,6 +3,6 @@ import { NextApiRequest, NextApiResponse } from 'next';
 //import {  EnvironmentAffectedModel as Model } from '@/Models/MongoDB'; // Dynamically import the model
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
-  const indexAPIHandler = new IndexAPIHandler("EnvironmentAffected");
+  const indexAPIHandler = new IndexAPIHandler("EventIssue");
   await indexAPIHandler.handle(req, res);
 }

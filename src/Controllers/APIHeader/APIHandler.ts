@@ -4,6 +4,7 @@ import NextCors from 'nextjs-cors';
 import { authToken, runMiddleware } from '@/lib/middleware';
 import { APIHandlerAbstract } from './APIHandlerAbstract';
 import mongoose from 'mongoose';
+import config from '@/config';
 
 export class APIHandler extends APIHandlerAbstract {
   
@@ -27,7 +28,7 @@ export class APIHandler extends APIHandlerAbstract {
   }
 
   protected async authenticate(req: NextApiRequest, res: NextApiResponse) {
-    await runMiddleware(req, res, authToken(["Admin"]));
+    await runMiddleware(req, res, authToken(config.appId,["Admin"]));
   }
 
   protected async connect() {
