@@ -18,6 +18,8 @@ interface IEventIssueTrans extends Document {
   caseId?: string;
   correctiveId?: string;
   preventiveId?: string;
+  createdBy: string; // User ID
+  createdAt: Date;
 }
 
 const EventIssueTransSchema: Schema = new Schema({
@@ -34,7 +36,9 @@ const EventIssueTransSchema: Schema = new Schema({
   image: { type: String, ref: 'Image' },
   caseId: { type: String },
   correctiveId: { type: String },
-  preventiveId: { type: String }
+  preventiveId: { type: String },
+  createdBy: { type: String, required: true, ref: 'User' },
+  createdAt: { type: Date, required: true },
 });
 
 // Export models
