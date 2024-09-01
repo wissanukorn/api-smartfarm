@@ -22,9 +22,16 @@ export class FindAPIHandler extends APIHandler {
 
       if (query && Array.isArray(populateOptions)) {
         populateOptions.forEach((populate) => {
-          query = query!.populate(populate?.path, populate?.select);
+          query = query!.populate(populate);
         });
       }
+       /* query!.populate({
+          path: 'trans',
+          populate: {
+            path: 'image',
+            
+          }
+        });*/
 
       if (query) {
         const stream = await query.exec();

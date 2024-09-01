@@ -19,6 +19,7 @@ interface ITicket extends Document {
   changeId?: string; // Reference to ChangeRequest._id
   eventIssueId?: string; // Reference to EventIssue._id
   companyId?: string; // Reference to EventIssue._id
+  companySiteId?: string; // Reference to EventIssue._id
 }
 
 const TicketSchema: Schema = new Schema({
@@ -37,7 +38,24 @@ const TicketSchema: Schema = new Schema({
   
   changeId: { type: String, ref: 'ChangeRequest' },
   eventIssueId: { type: String, ref: 'EventIssue' },
-  companyId: { type: String, required: true, ref: 'Company' }
+  companyId: { type: String, required: true, ref: 'Company' },
+  companySiteId:{ type: String, ref: 'Company' }
+});
+
+// Pre-save middleware for generating ticketNumber
+TicketSchema.pre<ITicket>('save', async function(next) {
+  const ticket = this;
+  if (!ticket.isNew) {
+    return next();
+  }
+
+  // Find the latest ticket and increment the ticketNumber
+  const lastTicket = await mongoose.models.Ticket.findOne({}, {}, { sort: { ticketNumber: -1 } });
+  const lastNumber = lastTicket ? parseInt(lastTicket.ticketNumber.substring(1)) : 0;
+  const nextNumber = (lastNumber + 1).toString().padStart(7, '0');
+
+  ticket.ticketNumber = `T${nextNumber}`;
+  next();
 });
 
 // Export models

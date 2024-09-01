@@ -1,0 +1,19 @@
+import mongoose, { Schema, Document } from 'mongoose';
+import { v4 as uuidv4 } from 'uuid';
+
+interface ITicketTeamUser extends Document {
+  _id: string;
+  userId: string;
+  ISMA:boolean;
+  teamId: string; // Reference to TicketTeam
+
+}
+
+const TicketTeamUserSchema: Schema = new Schema({
+  _id: { type: String, required: true, default: () => uuidv4() },
+  userId: { type: String, required: true },
+  ISMA: { type:Boolean },
+  teamId: { type: String, required: true, ref: 'TicketTeam' }
+});
+
+export const TicketTeamUserModel = { name: 'TicketTeamUser', schema: TicketTeamUserSchema };

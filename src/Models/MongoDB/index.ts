@@ -1,3 +1,7 @@
+import { TicketTeamUserModel } from './TicketTeamUser.mongo.model';
+import { TicketTeamModel } from './TicketTeam.mongo.model';
+import { TicketRoleModel } from './TicketRole.mongo.model';
+import { CompanySiteModel } from './CompanySite.mongo.model';
 
 import { ChangeImpactModel } from "./ChangeImpact.mongo.model";
 import { ChangeImplementationModel } from "./ChangeImplementation.mongo.model";
@@ -38,6 +42,11 @@ export  {
     TicketCategoryModel,
     TicketTypeModel,
     UserModel,
-    CompanyModel
+    CompanyModel,
+    CompanySiteModel,
+    TicketRoleModel,
+    TicketTeamModel,
+    TicketTeamUserModel,
+
   
 }
