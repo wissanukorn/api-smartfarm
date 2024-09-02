@@ -5,6 +5,7 @@ interface IUser extends Document {
   _id: string;
   username: string;
   company: string;
+  companySiteId:string;
   empId: string;
   email: string;
 }
@@ -12,7 +13,8 @@ interface IUser extends Document {
 const UserSchema: Schema = new Schema({
   _id: { type: String, required: true, default: () => uuidv4() }, // ใช้ UUID สำหรับการสร้าง _id อัตโนมัติ
   username: { type: String, required: true },
-  company: { type: String, required: true },
+  company: { type: String, required: true ,ref:"Company"},
+  companySiteId: { type: String, required: true ,ref:"CompanySite"},
   empId: { type: String, required: true },
   email: { type: String, required: true }
 });
