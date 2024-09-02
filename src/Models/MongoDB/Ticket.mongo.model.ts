@@ -1,3 +1,4 @@
+import { MongoAdepter } from '@/adapter/MongoDB';
 import mongoose, { Schema, Document } from 'mongoose';
 
 import { v4 as uuidv4 } from 'uuid';
@@ -49,14 +50,22 @@ TicketSchema.pre<ITicket>('save', async function(next) {
     return next();
   }
 
-  // Find the latest ticket and increment the ticketNumber
-  const lastTicket = await mongoose.models.Ticket.findOne({}, {}, { sort: { ticketNumber: -1 } });
+  // Find the latest ticket where ticketNumber starts with "T" followed by digits only
+  const lastTicket = await MongoAdepter.getInstance().getModel("Ticket").findOne(
+    { ticketNumber: { $regex: /^T\d+$/ } },  // Regex for matching "T" followed by digits
+    {},
+    { sort: { ticketNumber: -1 } }
+  );
+
   const lastNumber = lastTicket ? parseInt(lastTicket.ticketNumber.substring(1)) : 0;
   const nextNumber = (lastNumber + 1).toString().padStart(7, '0');
 
   ticket.ticketNumber = `T${nextNumber}`;
+  ticket._id = `T${nextNumber}`;
+
   next();
 });
+
 
 // Export models
 //export const TicketModel = mongoose.model<ITicket>('Ticket', TicketSchema);
