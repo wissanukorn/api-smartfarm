@@ -11,7 +11,7 @@ interface ITicketTeamUser extends Document {
 
 const TicketTeamUserSchema: Schema = new Schema({
   _id: { type: String, required: true, default: () => uuidv4() },
-  userId: { type: String, required: true },
+  userId: { type: String, required: true ,ref: 'User'},
   ISMA: { type:Boolean },
   teamId: { type: String, required: true, ref: 'TicketTeam' }
 });
