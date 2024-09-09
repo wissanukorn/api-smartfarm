@@ -19,8 +19,8 @@ interface IApplicationRequirement extends Document {
     image: { type: String },
     type: { type: Number, required: true },
     categoryId: { type: String, required: true, ref: 'ApplicationRequirementCategory' },
-    status: { type: Number, required: true },
-    action: { type: String, required: true }
+    status: { type: Number ,default:0},
+    action: { type: String,default:0 }
   });
 
 

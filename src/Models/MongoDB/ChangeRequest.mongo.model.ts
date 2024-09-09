@@ -18,7 +18,7 @@ const ChangeRequestSchema: Schema = new Schema({
   _id: { type: String, required: true, default: () => uuidv4() }, // ใช้ UUID สำหรับการสร้าง _id อัตโนมัติ
   changeRequestType: { type: Number, required: true },
   purposeAndBenefits: { type: String, required: true },
-  impactsIfNotImplemented: { type: String, required: true },
+  impactsIfNotImplemented: { type: String },
   frequency: { type: String, required: true },
   expectedExecutionDate: { type: Date, required: true },
   changeStatus: { type: Number, required: true },

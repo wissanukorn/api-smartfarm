@@ -21,12 +21,12 @@ interface IEventIssue extends Document {
 }
 
 const EventIssueSchema: Schema = new Schema({
-  _id: { type: String, required: true, default: () => uuidv4() }, // ใช้ UUID สำหรับการสร้าง _id อัตโนมัติ
-  assetId: { type: String, required: true },
+  _id: { type: String,  default: () => uuidv4() }, // ใช้ UUID สำหรับการสร้าง _id อัตโนมัติ
+  assetId: { type: String},
   type: { type: Number, required: true },
   status: { type: Number, required: true },
-  preventiveApprove: { type: Boolean, required: true },
-  preventiveApproveDate: { type: Date, required: true },
+  preventiveApprove: { type: Boolean,  },
+  preventiveApproveDate: { type: Date,  },
   lastCauseTransId: { type: String, ref: 'EventIssueTransle' },
   lastCorrectiveId: { type: String, ref: 'EventIssueTransle' },
   lastPreventiveId: { type: String, ref: 'EventIssueTransle' },

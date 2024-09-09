@@ -24,8 +24,8 @@ interface ITicket extends Document {
 }
 
 const TicketSchema: Schema = new Schema({
-  _id: { type: String, required: true, default: () => uuidv4() }, // ใช้ UUID สำหรับการสร้าง _id อัตโนมัติ
-  ticketNumber: { type: String, required: true },
+  _id: { type: String, default: () => uuidv4() }, // ใช้ UUID สำหรับการสร้าง _id อัตโนมัติ
+  ticketNumber: { type: String},
   subject: { type: String, required: true },
   type: { type: String, required: true, ref: 'TicketType' },
   category: { type: String, required: true, ref: 'TicketCategory' },
@@ -35,7 +35,7 @@ const TicketSchema: Schema = new Schema({
   createdAt: { type: Date, required: true },
   updatedAt: { type: Date, required: true },
   detail: { type: String, required: true },
-  image: { type: String, required: true, ref: 'Image' },
+  image: { type: String,  ref: 'Image' },
   
   changeId: { type: String, ref: 'ChangeRequest' },
   eventIssueId: { type: String, ref: 'EventIssue' },

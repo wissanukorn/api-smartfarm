@@ -10,13 +10,15 @@ interface IApplicationChangeControl extends Document {
   platform: string;
   requirements: string[]; // Array of ApplicationRequirement IDs
   status: number; // EApplicationStatus
+  securityLevel:number;
 }
 
 export const ApplicationChangeControlSchema: Schema = new Schema({
   _id: { type: String, required: true, default: () => uuidv4() }, // ใช้ UUID สำหรับการสร้าง _id อัตโนมัติ
   platform: { type: String, required: true },
   requirements: [{ type: String, ref: 'ApplicationRequirement' }],
-  status: { type: Number, required: true }
+  status: { type: Number, required: true },
+  securityLevel: { type: Number, required: true },
 });
 
 

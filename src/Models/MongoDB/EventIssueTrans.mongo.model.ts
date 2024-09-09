@@ -12,7 +12,7 @@ interface IEventIssueTrans extends Document {
   preventiveApproveDate: Date;
   rating: number;
   risk: number;
-  efface: string;
+  //efface: string;
   hours: number;
   image?: string; // Reference to Image._id
   caseId?: string;
@@ -26,13 +26,13 @@ const EventIssueTransSchema: Schema = new Schema({
   _id: { type: String, required: true, default: () => uuidv4() }, // ใช้ UUID สำหรับการสร้าง _id อัตโนมัติ
   transType: { type: Number, required: true },
   detail: { type: String, required: true },
-  effect: { type: String, required: true },
-  preventiveApprove: { type: String, required: true },
-  preventiveApproveDate: { type: Date, required: true },
-  rating: { type: Number, required: true },
-  risk: { type: Number, required: true },
-  efface: { type: String, required: true },
-  hours: { type: Number, required: true },
+  effect: { type: String},
+  preventiveApprove: { type: String },
+  preventiveApproveDate: { type: Date },
+  rating: { type: Number },
+  risk: { type: Number},
+  //efface: { type: String },
+  hours: { type: Number,  },
   image: { type: String, ref: 'Image' },
   caseId: { type: String },
   correctiveId: { type: String },
