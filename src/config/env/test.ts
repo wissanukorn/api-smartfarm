@@ -6,7 +6,7 @@ export default {
         options: {
             user: '',
             pass: '',
-            token: 'U2FsdGVkX1+Me81fde5UcEpX6PHbyzEX6AQJW7NGk8Ki0YfZ2d6aUxs+GN60RWQMtZhoSfbKnmHpdEHOHdQ2uw==',
+            token: 'U2FsdGVkX1/4ez+ssjwziWlnSpCfTXGt0brQW8F6+uF5JKETyVK7KyUTkalegZmXSF64oup2LNBzZN5K59i6tOvLjPceQohO6lSO35Q8YYNzfTSBkZ/5Y495s9FuaQ+y',
         }
     },
 

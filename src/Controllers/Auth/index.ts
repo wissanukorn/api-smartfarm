@@ -24,35 +24,7 @@ const signOptions: jwt.SignOptions = {
 
 
 
-export const genToken = (tokenLogin: string) => {
-    // กำหนดข้อมูล payload สำหรับโทเค็น
-
-    let token = ""
-    try {
-
-
-        let userLogin: IRule = JSON.parse(Encrypt.decrypt(tokenLogin));
-        const user = config.users.find(item => item.user == userLogin.user);
-        const useRule = JSON.parse(Encrypt.decrypt(user?.token)) as IRule
-        if (userLogin?.appId == config.appId
-            && user?.user == userLogin?.user
-            && useRule?.pass == userLogin?.pass) {
-
-
-            const payload = {
-                user: userLogin?.user,
-                rule: useRule?.rule,
-            };
-            token = jwt.sign(payload, privateKey, signOptions);
-        }
-    } catch (error) {
-        return token
-    }
-    return token
-
-}
-
 
 export default {
-    genToken
+ 
 }
