@@ -3,7 +3,7 @@ import development from "./env/development"
 import test from "./env/test"
 import local from "./env/local"
 
-const config  = production
+const config  = test
 //false//process.env.NODE_ENV==="production"
               //`? production : development
 
