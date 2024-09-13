@@ -12,6 +12,9 @@ interface IChangeRequest extends Document {
   expectedExecutionDate: Date;
   changeStatus: number; // EChangeStatus
   changeControlId?: string;
+  emailManager:string;
+  managerApproved?:boolean;
+  dateManagerApproved?: Date;
 }
 
 const ChangeRequestSchema: Schema = new Schema({
@@ -22,7 +25,10 @@ const ChangeRequestSchema: Schema = new Schema({
   frequency: { type: String, required: true },
   expectedExecutionDate: { type: Date, required: true },
   changeStatus: { type: Number, required: true },
-  changeControlId: { type: String, ref: 'ChangeControl' }
+  changeControlId: { type: String, ref: 'ChangeControl' },
+  emailManager:{ type: String, required: true},
+  dateManagerApproved: { type: Date },
+  managerApproved:{ type:Boolean},
 });
 
 // Export models

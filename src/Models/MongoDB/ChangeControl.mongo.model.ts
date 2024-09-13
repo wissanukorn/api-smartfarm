@@ -7,8 +7,8 @@ interface IChangeControl extends Document {
   changeImplementation: string; // Reference to ChangeImplementation ID
   changeImpact: string; // Reference to ChangeImpact ID
   changeFallback: string; // Reference to ChangeFallback ID
-  applicationChangeControlId?: string;
-  emailManager:string;
+  applicationChangeControlId?: string; 
+
 }
 
 const ChangeControlSchema: Schema = new Schema({
@@ -17,7 +17,7 @@ const ChangeControlSchema: Schema = new Schema({
   changeImpact: { type: String, required: true, ref: 'ChangeImpact' },
   changeFallback: { type: String, required: true, ref: 'ChangeFallback' },
   applicationChangeControlId: { type: String, ref: 'ApplicationChangeControl' },
-  emailManager:{ type: String, required: true},
+ 
 });
 
 // Export models
