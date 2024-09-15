@@ -11,6 +11,11 @@ interface IChangeReviews extends Document {
   tel: string;
   email: string;
   department: string;
+  createdBy: string; // User ID
+  createdAt: Date;
+  updatedBy?:string;
+  updatedAt?:Date;
+  companyId?:string;
 }
 
 const ChangeReviewsSchema: Schema = new Schema({
@@ -20,7 +25,12 @@ const ChangeReviewsSchema: Schema = new Schema({
   reviewer: { type: String, required: true },
   tel: { type: String, required: true },
   email: { type: String, required: true },
-  department: { type: String, required: true }
+  department: { type: String, required: true },
+  createdBy: { type: String, ref: 'User' },
+  createdAt: { type: Date, default: () => new Date },
+  updatedBy: { type: String, ref: 'User'},
+  updatedAt: { type: Date, default: () => new Date},
+  companyId: { type: String,  ref: 'Company' },
 });
 
 // Export models

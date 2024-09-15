@@ -11,6 +11,11 @@ interface IApplicationRequirement extends Document {
     categoryId: string;
     status: number; // ApplicationRequirementStatus
     action: string; // TApplicationAction
+    createdBy: string; // User ID
+    createdAt: Date;
+    updatedBy?:string;
+    updatedAt?:Date;
+    companyId?:string;
   }
   
   const ApplicationRequirementSchema: Schema = new Schema({
@@ -20,7 +25,12 @@ interface IApplicationRequirement extends Document {
     type: { type: Number, required: true },
     categoryId: { type: String, required: true, ref: 'ApplicationRequirementCategory' },
     status: { type: Number ,default:0},
-    action: { type: String,default:0 }
+    action: { type: String,default:0 },
+    createdBy: { type: String, ref: 'User' },
+    createdAt: { type: Date, default: () => new Date },
+    updatedBy: { type: String, ref: 'User'},
+    updatedAt: { type: Date, default: () => new Date},
+    companyId: { type: String,  ref: 'Company' },
   });
 
 

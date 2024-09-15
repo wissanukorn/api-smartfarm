@@ -15,6 +15,12 @@ interface IChangeRequest extends Document {
   emailManager:string;
   managerApproved?:boolean;
   dateManagerApproved?: Date;
+  createdBy: string; // User ID
+  createdAt: Date;
+  updatedBy?:string;
+  updatedAt?:Date;
+  companyId?:string;
+
 }
 
 const ChangeRequestSchema: Schema = new Schema({
@@ -29,6 +35,11 @@ const ChangeRequestSchema: Schema = new Schema({
   emailManager:{ type: String, required: true},
   dateManagerApproved: { type: Date },
   managerApproved:{ type:Boolean},
+  createdBy: { type: String, ref: 'User' },
+  createdAt: { type: Date, default: () => new Date },
+  updatedBy: { type: String, ref: 'User'},
+  updatedAt: { type: Date, default: () => new Date},
+  companyId: { type: String,  ref: 'Company' },
 });
 
 // Export models

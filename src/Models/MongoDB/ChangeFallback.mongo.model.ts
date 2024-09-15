@@ -11,6 +11,11 @@ interface IChangeFallback extends Document {
   fallbackCriteria: string;
   fallbackPlan: string;
   fallbackDuration: string;
+  createdBy: string; // User ID
+  createdAt: Date;
+  updatedBy?:string;
+  updatedAt?:Date;
+  companyId?:string;
 }
 
 const ChangeFallbackSchema: Schema = new Schema({
@@ -18,7 +23,12 @@ const ChangeFallbackSchema: Schema = new Schema({
   checkPoint: { type: String, required: true },
   fallbackCriteria: { type: String, required: true },
   fallbackPlan: { type: String, required: true },
-  fallbackDuration: { type: String, required: true }
+  fallbackDuration: { type: String, required: true },
+  createdBy: { type: String, ref: 'User' },
+  createdAt: { type: Date, default: () => new Date },
+  updatedBy: { type: String, ref: 'User'},
+  updatedAt: { type: Date, default: () => new Date},
+  companyId: { type: String,  ref: 'Company' },
 });
 
 // Export models

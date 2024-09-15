@@ -30,17 +30,22 @@ const TicketSchema: Schema = new Schema({
   type: { type: String, required: true, ref: 'TicketType' },
   category: { type: String, required: true, ref: 'TicketCategory' },
   status: { type: Number, required: true },
-  createdBy: { type: String, required: true, ref: 'User' },
+
   assignedTo: { type: String, ref: 'User' },
-  createdAt: { type: Date, required: true },
-  updatedAt: { type: Date, required: true },
+
+
   detail: { type: String, required: true },
   image: { type: String,  ref: 'Image' },
   
   changeId: { type: String, ref: 'ChangeRequest' },
   eventIssueId: { type: String, ref: 'EventIssue' },
   companyId: { type: String, required: true, ref: 'Company' },
-  companySiteId:{ type: String, ref: 'Company' }
+  companySiteId:{ type: String, ref: 'Company' },
+
+  createdBy: { type: String, required: true, ref: 'User' },
+  createdAt: { type: Date, required: true,default: () => new Date },
+  updatedBy: { type: String, ref: 'User'},
+  updatedAt: { type: Date, default: () => new Date},
 });
 
 // Pre-save middleware for generating ticketNumber

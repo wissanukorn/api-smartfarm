@@ -8,6 +8,10 @@ interface IUser extends Document {
   companySiteId:string;
   empId: string;
   email: string;
+  createdBy: string; // User ID
+  createdAt: Date;
+  updatedBy?:string;
+  updatedAt?:Date;
 }
 
 const UserSchema: Schema = new Schema({
@@ -16,7 +20,11 @@ const UserSchema: Schema = new Schema({
   company: { type: String, required: true ,ref:"Company"},
   companySiteId: { type: String, required: true ,ref:"CompanySite"},
   empId: { type: String, required: true },
-  email: { type: String, required: true }
+  email: { type: String, required: true },
+  createdBy: { type: String, ref: 'User' },
+  createdAt: { type: Date, default: () => new Date },
+  updatedBy: { type: String, ref: 'User'},
+  updatedAt: { type: Date, default: () => new Date},
 });
 
 // Export models

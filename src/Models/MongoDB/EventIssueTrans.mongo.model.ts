@@ -20,6 +20,9 @@ interface IEventIssueTrans extends Document {
   preventiveId?: string;
   createdBy: string; // User ID
   createdAt: Date;
+  updatedBy?:string;
+  updatedAt?:Date;
+  companyId?:string;
 }
 
 const EventIssueTransSchema: Schema = new Schema({
@@ -37,8 +40,11 @@ const EventIssueTransSchema: Schema = new Schema({
   caseId: { type: String },
   correctiveId: { type: String },
   preventiveId: { type: String },
-  createdBy: { type: String, required: true, ref: 'User' },
-  createdAt: { type: Date, required: true },
+  createdBy: { type: String,  ref: 'User' },
+  createdAt: { type: Date, default: () => new Date },
+  updatedBy: { type: String, ref: 'User'},
+  updatedAt: { type: Date, default: () => new Date},
+  companyId: { type: String,  ref: 'Company' },
 });
 
 // Export models

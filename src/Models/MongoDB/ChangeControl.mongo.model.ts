@@ -8,7 +8,11 @@ interface IChangeControl extends Document {
   changeImpact: string; // Reference to ChangeImpact ID
   changeFallback: string; // Reference to ChangeFallback ID
   applicationChangeControlId?: string; 
-
+  createdBy: string; // User ID
+  createdAt: Date;
+  updatedBy?:string;
+  updatedAt?:Date;
+  companyId?:string;
 }
 
 const ChangeControlSchema: Schema = new Schema({
@@ -17,7 +21,11 @@ const ChangeControlSchema: Schema = new Schema({
   changeImpact: { type: String, required: true, ref: 'ChangeImpact' },
   changeFallback: { type: String, required: true, ref: 'ChangeFallback' },
   applicationChangeControlId: { type: String, ref: 'ApplicationChangeControl' },
- 
+  createdBy: { type: String, ref: 'User' },
+  createdAt: { type: Date, default: () => new Date },
+  updatedBy: { type: String, ref: 'User'},
+  updatedAt: { type: Date, default: () => new Date},
+  companyId: { type: String,  ref: 'Company' }
 });
 
 // Export models

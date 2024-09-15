@@ -18,6 +18,10 @@ interface IEventIssue extends Document {
   trans: string[]; // Array of EventIssueTransle IDs
   createdBy: string; // User ID
   createdAt: Date;
+  updatedBy?:string;
+  updatedAt?:Date;
+  companyId?:string;
+  
 }
 
 const EventIssueSchema: Schema = new Schema({
@@ -33,8 +37,11 @@ const EventIssueSchema: Schema = new Schema({
   lastInformationTransId: { type: String, ref: 'EventIssueTransle' },
   lastCloseTransId: { type: String, ref: 'EventIssueTransle' },
   trans: [{ type: String, ref: 'EventIssueTrans' }],
-  createdBy: { type: String, required: true, ref: 'User' },
-  createdAt: { type: Date, required: true },
+  createdBy: { type: String,  ref: 'User' },
+  createdAt: { type: Date, default: () => new Date },
+  updatedBy: { type: String, ref: 'User'},
+  updatedAt: { type: Date, default: () => new Date},
+  companyId: { type: String,  ref: 'Company' },
 });
 
 // Export models

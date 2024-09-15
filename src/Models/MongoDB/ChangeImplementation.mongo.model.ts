@@ -12,6 +12,11 @@ interface IChangeImplementation extends Document {
   implementationDateTime: Date;
   implementationDuration: string;
   implementer: string; // User ID
+  createdBy: string; // User ID
+  createdAt: Date;
+  updatedBy?:string;
+  updatedAt?:Date;
+  companyId?:string;
 }
 
 const ChangeImplementationSchema: Schema = new Schema({
@@ -22,7 +27,12 @@ const ChangeImplementationSchema: Schema = new Schema({
   changeType: [{ type: String, required: true, ref: 'ChangeType' }],
   implementationDateTime: { type: Date, required: true },
   implementationDuration: { type: String, required: true },
-  implementer: { type: String, required: true, ref: 'User' }
+  implementer: { type: String, required: true, ref: 'User' },
+  createdBy: { type: String, ref: 'User' },
+  createdAt: { type: Date, default: () => new Date },
+  updatedBy: { type: String, ref: 'User'},
+  updatedAt: { type: Date, default: () => new Date},
+  companyId: { type: String,  ref: 'Company' },
 });
 
 // Export models
