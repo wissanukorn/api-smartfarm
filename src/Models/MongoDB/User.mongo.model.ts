@@ -12,6 +12,7 @@ interface IUser extends Document {
   createdAt: Date;
   updatedBy?:string;
   updatedAt?:Date;
+  isIT?:boolean;
 }
 
 const UserSchema: Schema = new Schema({
@@ -25,6 +26,7 @@ const UserSchema: Schema = new Schema({
   createdAt: { type: Date, default: () => new Date },
   updatedBy: { type: String, ref: 'User'},
   updatedAt: { type: Date, default: () => new Date},
+  isIT: { type: Boolean},
 });
 
 // Export models
