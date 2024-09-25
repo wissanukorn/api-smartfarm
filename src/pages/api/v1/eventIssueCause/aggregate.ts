@@ -4,6 +4,6 @@ import { NextApiRequest, NextApiResponse } from 'next';
  
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   
-  const findAPIHandler = new AggregateApiHeader ('EventIssueCase');
+  const findAPIHandler = new AggregateApiHeader ('EventIssueCause');
   await findAPIHandler.handle(req, res);
 }

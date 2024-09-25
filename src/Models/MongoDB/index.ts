@@ -1,6 +1,6 @@
 import { EventIssuePreventiveModel } from './EventIssuePreventive.mongo.model';
 import { EventIssueCorrectiveModel } from './EventIssueCorrective.mongo.model';
-import { EventIssueCaseModel } from './EventIssueCase.mongo.model';
+import { EventIssueCauseModel } from './EventIssueCause.mongo.model';
 import { TicketTeamUserModel } from './TicketTeamUser.mongo.model';
 import { TicketTeamModel } from './TicketTeam.mongo.model';
 import { TicketRoleModel } from './TicketRole.mongo.model';
@@ -50,7 +50,7 @@ export  {
     TicketRoleModel,
     TicketTeamModel,
     TicketTeamUserModel,
-    EventIssueCaseModel,
+    EventIssueCauseModel,
     EventIssueCorrectiveModel,
     EventIssuePreventiveModel,
 

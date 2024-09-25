@@ -37,7 +37,7 @@ const EventIssueTransSchema: Schema = new Schema({
   //efface: { type: String },
   hours: { type: Number,  },
   image: { type: String, ref: 'Image' },
-  caseId: { type: String ,  ref: 'EventIssueCase' },
+  causeId: { type: String ,  ref: 'EventIssueCase' },
   correctiveId: { type: String ,  ref: 'EventIssueCorrective' },
   preventiveId: { type: String ,  ref: 'EventIssuePreventive' },
   createdBy: { type: String,  ref: 'User' },
