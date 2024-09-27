@@ -4,6 +4,8 @@ import { v4 as uuidv4 } from 'uuid';
 interface IEventIssuePreventive extends Document {
   _id: string;
   name: string;
+  type:number;
+  
   createdBy: string; // User ID
   createdAt: Date;
   updatedBy?:string;
@@ -14,6 +16,7 @@ interface IEventIssuePreventive extends Document {
 const EventIssuePreventiveSchema: Schema = new Schema({
   _id: { type: String, required: true, default: () => uuidv4() }, // ใช้ UUID สำหรับการสร้าง _id อัตโนมัติ
   name: { type: String, required: true },
+  type:{ type: Number, required: true },
   createdBy: { type: String, ref: 'User' },
   createdAt: { type: Date,default: () => new Date },
   updatedBy: { type: String, ref: 'User'},
