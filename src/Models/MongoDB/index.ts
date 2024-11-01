@@ -1,3 +1,6 @@
+import { ApplicationRequirementTransModel } from './ApplicationRequirementTrans.mongo.model';
+import { LinkModel } from './Link.mongo.model';
+import { AssetModel } from './Asset.mongo.model';
 import { EventIssuePreventiveModel } from './EventIssuePreventive.mongo.model';
 import { EventIssueCorrectiveModel } from './EventIssueCorrective.mongo.model';
 import { EventIssueCauseModel } from './EventIssueCause.mongo.model';
@@ -29,6 +32,7 @@ import { CompanyModel } from "./Company.mongo.model";
 export  {
     ApplicationChangeControlModel,
     ApplicationRequirementModel,
+    ApplicationRequirementTransModel,
     ApplicationRequirementCategoryModel,
     ChangeControlModel,
     ChangeFallbackModel,
@@ -53,6 +57,8 @@ export  {
     EventIssueCauseModel,
     EventIssueCorrectiveModel,
     EventIssuePreventiveModel,
+    AssetModel,
+    LinkModel,
 
   
 }

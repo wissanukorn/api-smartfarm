@@ -41,7 +41,7 @@ export class IdAPIHandler extends APIHandler {
     const { id } = req.query;
     try {
       let conn=await this.connect(); 
-      let stream = await conn?.model(this.modelName).findByIdAndUpdate(id, req.body, { new: true });
+      let stream = await conn?.model(this.modelName).findByIdAndUpdate(id, req.body, { new: true,upsert: true });
       //conn?.model(this.model.modelName, this.model.schema)
        
       //this.disconnect();

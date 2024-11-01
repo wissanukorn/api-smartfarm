@@ -26,7 +26,7 @@ interface IEventIssue extends Document {
 
 const EventIssueSchema: Schema = new Schema({
   _id: { type: String,  default: () => uuidv4() }, // ใช้ UUID สำหรับการสร้าง _id อัตโนมัติ
-  assetId: { type: String},
+  assetId: { type: String,ref:'Asset'},
   type: { type: Number, required: true },
   status: { type: Number, required: true },
   preventiveApprove: { type: Boolean,  },
