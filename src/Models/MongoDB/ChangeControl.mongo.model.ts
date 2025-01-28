@@ -8,6 +8,7 @@ interface IChangeControl extends Document {
   changeImpact?: string; // Reference to ChangeImpact ID
   changeFallback?: string; // Reference to ChangeFallback ID
   applicationChange?: string; 
+
   createdBy: string; // User ID
   createdAt: Date;
   updatedBy?:string;
@@ -21,6 +22,8 @@ const ChangeControlSchema: Schema = new Schema({
   changeImpact: { type: String,  ref: 'ChangeImpact' },
   changeFallback: { type: String,  ref: 'ChangeFallback' },
   applicationChange: { type: String, ref: 'ApplicationChangeControl' },
+
+
   createdBy: { type: String, ref: 'User' },
   createdAt: { type: Date, default: () => new Date },
   updatedBy: { type: String, ref: 'User'},

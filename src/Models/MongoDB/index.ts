@@ -28,6 +28,7 @@ import { ChangeFallbackModel } from "./ChangeFallback.mongo.model";
 import { TicketCategoryModel } from "./TicketCategory.mongo.model";
 import { ApplicationRequirementModel } from "./ApplicationRequirement.mongo.model";
 import { CompanyModel } from "./Company.mongo.model";
+import { ChangeDFDModel } from './ChangeDFD.mongo.model';
 
 export  {
     ApplicationChangeControlModel,
@@ -59,6 +60,7 @@ export  {
     EventIssuePreventiveModel,
     AssetModel,
     LinkModel,
+    ChangeDFDModel,
 
   
 }

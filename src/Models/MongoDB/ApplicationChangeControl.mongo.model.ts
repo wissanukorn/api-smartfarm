@@ -9,6 +9,7 @@ interface IApplicationChangeControl extends Document {
   _id: string;
   platform: string;
   requirements: string[]; // Array of ApplicationRequirement IDs
+  changeDFD: string[];
   status: number; // EApplicationStatus
   securityLevel:number;
   createdBy: string; // User ID
@@ -22,6 +23,7 @@ export const ApplicationChangeControlSchema: Schema = new Schema({
   _id: { type: String, required: true, default: () => uuidv4() }, // ใช้ UUID สำหรับการสร้าง _id อัตโนมัติ
   platform: { type: String, required: true },
   requirements: [{ type: String, ref: 'ApplicationRequirement' }],
+  changeDFD: [{ type: String, ref: 'ChangeDFD' }],
   status: { type: Number, required: true },
   securityLevel: { type: Number, required: true },
   createdBy: { type: String, ref: 'User' },
