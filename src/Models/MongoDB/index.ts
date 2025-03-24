@@ -29,7 +29,7 @@ import { TicketCategoryModel } from "./TicketCategory.mongo.model";
 import { ApplicationRequirementModel } from "./ApplicationRequirement.mongo.model";
 import { CompanyModel } from "./Company.mongo.model";
 import { ChangeDFDModel } from './ChangeDFD.mongo.model';
-
+import {DFDTableModel} from './DFDTable.mongo.model';
 export  {
     ApplicationChangeControlModel,
     ApplicationRequirementModel,
@@ -61,6 +61,6 @@ export  {
     AssetModel,
     LinkModel,
     ChangeDFDModel,
-
+    DFDTableModel,
   
 }

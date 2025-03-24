@@ -16,7 +16,7 @@ interface IChangeDFD extends Document {
 
 const ChangeDFDSchema: Schema = new Schema({
   _id: { type: String, required: true, default: () => uuidv4() }, // ใช้ UUID สำหรับการสร้าง _id อัตโนมัติ
-  DFD: { type: String, required: true },
+  DFD: { type: String, required: true,ref:'DFDTable' },
   process: { type: String,},
   createdBy: { type: String, ref: 'User' },
   createdAt: { type: Date, default: () => new Date },
