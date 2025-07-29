@@ -47,6 +47,15 @@ const TicketSchema: Schema = new Schema({
   updatedBy: { type: String, ref: 'User'},
   updatedAt: { type: Date, default: () => new Date},
 });
+TicketSchema.index({ companySiteId: 1 });
+TicketSchema.index({ companyId: 1 });
+TicketSchema.index({ ticketNumber: 1 });
+TicketSchema.index({ createdBy: 1 });
+TicketSchema.index({ category: 1 });
+TicketSchema.index({ type: 1 });
+TicketSchema.index({ status: 1 });
+
+TicketSchema.index({ companySiteId: 1 ,category:1,type:1,status:1});
 
 // Pre-save middleware for generating ticketNumber
 TicketSchema.pre<ITicket>('save', async function(next) {
