@@ -1,7 +1,7 @@
 export default {
     mongoConfig: {
         database: "uatticketdb",
-        server: '167.172.92.164',//"mongodb",//
+        server: "192.168.1.66",//'167.172.92.164',//"mongodb",//
         Uri: "",
         options: {
             user: '',
