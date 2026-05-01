@@ -3,8 +3,13 @@ This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next
 ## Getting Started
 
 First, run the development server:
+# intsall package
+npm install
+# buil uat package
+npm run build:win
+# zip 7z
+folder .next/stanalone
 
-```bash
 npm run dev
 # or
 yarn dev
